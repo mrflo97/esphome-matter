@@ -320,6 +320,14 @@ void MatterComponent::setup() {
   this->publish_commissioning_code_sensors_();
 #endif
 
+#if defined(USE_OPENTHREAD) && defined(USE_WIFI)
+  // Wi-Fi runs this boot; the stored fabrics stay untouched for the next Thread boot
+  if (!openthread::global_openthread_component->is_enabled()) {
+    ESP_LOGW(TAG, "Not started: Thread is disabled");
+    return;
+  }
+#endif
+
   // Always update device-name so it stays in sync if the ESPHome device name
   // changes. This is the DN TXT record in _matterc._udp — what controllers show
   // in their UI.
@@ -462,6 +470,11 @@ void MatterComponent::dump_config() {
     ESP_LOGCONFIG(
         TAG, "  Manual pairing code: %s",
         format_manual_pairing_code(this->manual_pairing_code_).c_str());
+  }
+
+  if (!esp_matter::is_started()) {
+    ESP_LOGCONFIG(TAG, "  Not started");
+    return;
   }
 
   chip::DeviceLayer::PlatformMgr().LockChipStack();

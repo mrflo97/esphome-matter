@@ -1,5 +1,5 @@
 #include "esphome/core/defines.h"
-#if defined(USE_MATTER) && defined(USE_WIFI)
+#if defined(USE_MATTER) && defined(USE_MATTER_WIFI)
 
 #include "esphome/core/log.h"
 
@@ -71,4 +71,4 @@ extern "C" CHIP_ERROR esphome_matter_wrap_esp32_init_wifi_stack() {
   return CHIP_NO_ERROR;
 }
 
-#endif // USE_MATTER && USE_WIFI
+#endif // USE_MATTER && USE_MATTER_WIFI

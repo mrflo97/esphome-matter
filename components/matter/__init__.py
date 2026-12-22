@@ -224,6 +224,12 @@ async def to_code(config: ConfigType):
     use_openthread = "openthread" in CORE.loaded_integrations
     use_wifi = "wifi" in CORE.loaded_integrations
     use_ethernet = "ethernet" in CORE.loaded_integrations
+    if use_openthread and use_wifi:
+        # Both interfaces in one image, one running per boot: Matter stays a Thread device and does not start
+        # while Wi-Fi runs.
+        use_wifi = False
+    if use_wifi:
+        cg.add_define("USE_MATTER_WIFI")
     # has_connectivity determines whether the device should be commissioned over BLE or not.
     has_connectivity = use_openthread or use_wifi  # or use_ethernet
 
